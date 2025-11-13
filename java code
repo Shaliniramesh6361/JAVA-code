@@ -1,0 +1,97 @@
+import java.util.Scanner;
+public class ATMSimulator {
+    static class Account {
+        private String userId;
+        private String pin;
+        private double balance;
+
+        public Account(String userId, String pin, double balance) {
+            this.userId = userId;
+            this.pin = pin;
+            this.balance = balance;
+        }
+
+        public boolean validateLogin(String enteredId, String enteredPin) {
+            return this.userId.equals(enteredId) && this.pin.equals(enteredPin);
+        }
+
+        public void deposit(double amount) {
+            if (amount > 0) {
+                balance += amount;
+                System.out.println(" Deposit successful! New balance: ₹" + balance);
+            } else {
+                System.out.println(" Invalid deposit amount!");
+            }
+        }
+
+        public void withdraw(double amount) {
+            if (amount > 0 && amount <= balance) {
+                balance -= amount;
+                System.out.println(" Withdrawal successful! Remaining balance: ₹" + balance);
+            } else if (amount > balance) {
+                System.out.println(" Insufficient balance!");
+            } else {
+                System.out.println(" Invalid withdrawal amount!");
+            }
+        }
+
+        public void checkBalance() {
+            System.out.println(" Current Balance: ₹" + balance);
+        }
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Account account = new Account("user123", "1234", 10000.00);
+
+        System.out.println("========= Welcome to Java ATM =========");
+
+        System.out.print("Enter User ID: ");
+        String enteredId = sc.nextLine();
+
+        System.out.print("Enter PIN: ");
+        String enteredPin = sc.nextLine();
+        if (account.validateLogin(enteredId, enteredPin)) {
+            System.out.println("\n Login Successful!\n");
+            int choice;
+
+            
+            do {
+                System.out.println("------ ATM Menu ------");
+                System.out.println("1. Check Balance");
+                System.out.println("2. Deposit Money");
+                System.out.println("3. Withdraw Money");
+                System.out.println("4. Exit");
+                System.out.print("Enter your choice: ");
+                choice = sc.nextInt();
+
+                switch (choice) {
+                    case 1:
+                        account.checkBalance();
+                        break;
+                    case 2:
+                        System.out.print("Enter amount to deposit: ₹");
+                        double depositAmount = sc.nextDouble();
+                        account.deposit(depositAmount);
+                        break;
+                    case 3:
+                        System.out.print("Enter amount to withdraw: ₹");
+                        double withdrawAmount = sc.nextDouble();
+                        account.withdraw(withdrawAmount);
+                        break;
+                    case 4:
+                        System.out.println(" Thank you for using Java ATM. Goodbye!");
+                        break;
+                    default:
+                        System.out.println(" Invalid choice! Please try again.");
+                }
+
+                System.out.println();
+
+            } while (choice != 4);
+        } else {
+            System.out.println(" Invalid User ID or PIN. Access Denied!");
+        }
+
+        sc.close();
+    }
+}
